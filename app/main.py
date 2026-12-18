@@ -1038,9 +1038,10 @@ def zoo_page(zoo_id: int):
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
+            # 都道府県別ページは無いのでURLを付けられない。Googleは最後以外の全項目に
+            # "item"(URL)を要求するため、構造化データでは都道府県の階層を省く。
             {"@type": "ListItem", "position": 1, "name": "ホーム", "item": base + "/"},
-            {"@type": "ListItem", "position": 2, "name": (z.prefecture or "") + "の動物園"},
-            {"@type": "ListItem", "position": 3, "name": z.name, "item": canonical},
+            {"@type": "ListItem", "position": 2, "name": z.name, "item": canonical},
         ],
     }
     ld = (f'<script type="application/ld+json">{json.dumps(ld_attraction, ensure_ascii=False)}</script>'
